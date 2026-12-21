@@ -8,7 +8,7 @@ Enchantment is engineered as a seamless, mobile-first web application featuring 
 
 ## ⚡ Tech Stack
 
-- **Framework:** React 18 & Vite
+- **Framework:** React 19 & Vite
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4
 - **Animations & Physics:** Framer Motion
@@ -22,7 +22,7 @@ Enchantment is engineered as a seamless, mobile-first web application featuring 
 * **Magnetic & Haptic Interactions:** Every button and card recoils smoothly on tap (`whileTap={{ scale: 0.98 }}`). On desktop, components feature spotlight hover effects—a radial gradient tracking the user's cursor across the grid.
 * **Mobile-First Bottom Tabs:** On mobile breakpoints, the navigation effortlessly transitions into an iOS-style frosted glass bottom tab bar for ergonomic, thumb-driven use.
 * **Framer Motion Gestures:** Seamlessly swipe cards left or right to execute quick actions (e.g., swiping a study module to mark it complete, or archiving a feed item).
-* **Live DB Syncing:** Secure, zero-latency state synchronization with a Neon Serverless Postgres instance. Activities logged on the web interface are immediately inserted into the cloud and reflected across the global timeline.
+* **Live DB Syncing:** Workout and study data is sent through the API to Neon Postgres, then loaded into the dashboard views.
 * **Specialized Protocols:** Features custom data structures and interactive toggle widgets specifically designed for heavy Arm Wrestling routines (e.g., switching seamlessly between Hook and Riser training sets).
 
 ---
@@ -38,20 +38,17 @@ npm install
 ```
 
 ### 2. Environment Configuration
-Create a `.env` file in the root directory and add your Neon Serverless Database URL:
-```env
-VITE_DATABASE_URL="postgresql://<user>:<password>@<host>/<dbname>?sslmode=require"
-```
-*(Note: Because this relies on `@neondatabase/serverless`, ensure your Postgres connection string is properly permissioned).*
+Copy [`.env.example`](./.env.example) to `.env` and set the server-only `DATABASE_URL` to your development Neon connection string. Do not prefix this secret with `VITE_` or commit `.env`.
 
 ### 3. Initialize the Database
-If you are connecting to a fresh database, run the initialization script to generate the required relational schemas (Users, Activities, Study Modules):
+Point `DATABASE_URL` at a fresh development database, then run:
 ```bash
-node initDb.js
+npm run migrate  # create the workout and study tables
+npm run seed     # add the exercise catalog and study days
 ```
 
 ### 4. Run the Dev Server
-Fire up Vite to run the application locally:
+Start the Vite frontend and local API together:
 ```bash
 npm run dev
 ```
